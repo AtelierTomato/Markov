@@ -101,6 +101,12 @@ namespace AtelierTomato.Markov.Bot.Discord.Core.CommandModules
 				return;
 			}
 
+			if (locationGroup is null && ulong.TryParse(locationParam, out var groupId))
+			{
+				await ReplyAsync($"Specify a location or scope before the LocationGroup ID. For example, `{options.BotPrefix}slg Server {groupId}`.");
+				return;
+			}
+
 			try
 			{
 				if (Enum.TryParse<DiscordLocationType>(locationParam, true, out var locationDepth))

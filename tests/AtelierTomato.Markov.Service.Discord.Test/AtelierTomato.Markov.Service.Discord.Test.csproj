@@ -35,6 +35,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\src\AtelierTomato.Markov.Service.Discord\AtelierTomato.Markov.Service.Discord.csproj" />
+		<ProjectReference Include="..\..\services\AtelierTomato.Markov.Bot.Discord.Core\AtelierTomato.Markov.Bot.Discord.Core.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

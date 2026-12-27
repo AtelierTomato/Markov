@@ -35,6 +35,10 @@ namespace AtelierTomato.Markov.Core.Test
 
 		[Theory]
 		[InlineData("( this sentence is in parentheses )", "(this sentence is in parentheses)")]
+		[InlineData("this ) ,", "this),")]
+		[InlineData("( one sentence . ) next", "(one sentence.) next")]
+		[InlineData("see ( note [ 1 ] ) , then continue", "see (note [1]), then continue")]
+		[InlineData("what ?! ) : next", "what?!): next")]
 		[InlineData("i am god [ citation needed ] and you are stupid { you are DUMB }", "i am god [citation needed] and you are stupid {you are DUMB}")]
 		[InlineData("\" who are you quoting ? \"", "\"who are you quoting?\"")]
 		[InlineData("god \" jimmy \" jesus here with another minecraft video", "god \"jimmy\" jesus here with another minecraft video")]

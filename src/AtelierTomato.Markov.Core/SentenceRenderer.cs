@@ -5,7 +5,7 @@ namespace AtelierTomato.Markov.Core
 	public class SentenceRenderer
 	{
 		private readonly Regex renderEmojiRegex = new Regex(@"e:([^:]+):", RegexOptions.Compiled); // Matches to "e:anyCharactersExceptColon:", our custom emoji storage format.
-		private readonly Regex attachToPreviousWord = new Regex(@"(?: |^)([.\}\)\]”;:]|[?!,]+)(?: |$)", RegexOptions.Compiled);
+		private readonly Regex attachToPreviousWord = new Regex(@"(?: |^)([.\}\)\]”;:]|[?!,]+)(?= |$)", RegexOptions.Compiled);
 		private readonly Regex attachToNextWord = new Regex(@"(?: |^)([#\[\{\(‘“]|[¿¡]+)(?: |$)", RegexOptions.Compiled);
 		private readonly Regex attachQuotes = new Regex(@"(?: |^)("")(?: |$)", RegexOptions.Compiled);
 		private readonly Regex attachGuillemets = new Regex(@"(?: |^)([«»])(?: |$)", RegexOptions.Compiled);
@@ -23,7 +23,7 @@ namespace AtelierTomato.Markov.Core
 
 		private string RenderDetachCharacters(string text)
 		{
-			text = attachToPreviousWord.Replace(text, m => m.Groups[1] + " ");
+			text = attachToPreviousWord.Replace(text, "$1");
 			text = attachToNextWord.Replace(text, m => " " + m.Groups[1]);
 			bool opening = false;
 			text = attachQuotes.Replace(text, m =>
